@@ -1,0 +1,14 @@
+*.tgz
+.DS_Store
+.env
+.env.*
+contracts/artifacts/
+contracts/cache/
+data/
+node_modules/
+promo/out/
+ui/.next-build/
+ui/.next/
+ui/out/
+ui/tsconfig.tsbuildinfo
+!.env.example

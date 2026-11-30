@@ -1,0 +1,10 @@
+[Unit]
+Description=Publish Tickbox receipt batches on chain every hour
+
+[Timer]
+# the node seals a batch every TICKBOX_ANCHOR_EVERY seconds (3600); publish a few minutes after
+OnCalendar=*-*-* *:05:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

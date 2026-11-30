@@ -1,0 +1,52 @@
+[Unit]
+Description=Tickbox Cloud node
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+User=tickbox
+Group=tickbox
+SupplementaryGroups=docker
+WorkingDirectory=/opt/tickbox
+Environment=TICKBOX_HOST=127.0.0.1
+Environment=TICKBOX_PORT=8787
+Environment=TICKBOX_DATA=/var/lib/tickbox
+Environment=TICKBOX_RUNNER=docker
+Environment=TICKBOX_NETWORK=none
+Environment=TICKBOX_DOCKER_RUNTIME=runsc
+Environment=TICKBOX_RATE=0.0004
+Environment=TICKBOX_CURRENCY=USDG
+# the limits the public node runs with (match /docs: 150 MB, 0.5 CPU, 64 processes, 2 USDG max, 2-minute idle, 1 session per account)
+Environment=TICKBOX_MEMORY=150m
+Environment=TICKBOX_CPUS=0.5
+Environment=TICKBOX_PIDS=64
+Environment=TICKBOX_MAX_BUDGET=2
+Environment=TICKBOX_IDLE=120
+Environment=TICKBOX_MAX_PER_ACCOUNT=1
+# free trial for new accounts (once, 2 per address per day, 1 USDG per day across the node)
+Environment=TICKBOX_TRIAL=0.02
+# only the website may call the API from a browser
+Environment=TICKBOX_CORS=https://tickbox.cloud
+# On-chain deposits: fill these after deploying contracts/ (see README), then systemctl restart tickbox
+#Environment=TICKBOX_CHAIN_RPC=https://rpc.mainnet.chain.robinhood.com
+#Environment=TICKBOX_CHAIN_ID=4663
+#Environment=TICKBOX_VAULT=0x...
+#Environment=TICKBOX_VAULT_FROM=<deploy block>
+#Environment=TICKBOX_TOKEN=0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168
+Environment=TICKBOX_FUND_URL=https://tickbox.cloud/fund
+# Receipt anchoring: batches are sealed every hour; set the contract after deploying TickboxAnchor (see README)
+Environment=TICKBOX_ANCHOR_EVERY=3600
+#Environment=TICKBOX_ANCHOR=0x...
+ExecStart=/usr/bin/node /opt/tickbox/server/main.js
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=60
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/tickbox
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

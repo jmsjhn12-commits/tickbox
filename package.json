@@ -1,0 +1,47 @@
+{
+  "name": "tickbox",
+  "version": "0.3.0",
+  "description": "Per-second compute for agents: run any command locally or in a Tickbox Cloud sandbox, pay for the seconds it ran, get a signed receipt. CLI, SDK and MCP server.",
+  "homepage": "https://tickbox.cloud",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jmsjhn12-commits/tickbox.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jmsjhn12-commits/tickbox/issues"
+  },
+  "type": "module",
+  "bin": {
+    "tickbox": "bin/tickbox.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  },
+  "keywords": [
+    "agents",
+    "compute",
+    "sandbox",
+    "metering",
+    "receipts",
+    "ed25519",
+    "usdg",
+    "robinhood-chain",
+    "cli",
+    "mcp",
+    "mcp-server"
+  ],
+  "author": "Tickbox",
+  "license": "MIT"
+}

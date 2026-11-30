@@ -1,0 +1,20 @@
+[Unit]
+Description=Tickbox receipt anchoring (publishes sealed batch roots on chain)
+After=network-online.target tickbox.service
+
+[Service]
+Type=oneshot
+User=tickbox
+Group=tickbox
+WorkingDirectory=/opt/tickbox/contracts
+Environment=TICKBOX_DATA=/var/lib/tickbox
+Environment=TICKBOX_CHAIN_RPC=https://rpc.mainnet.chain.robinhood.com
+Environment=TICKBOX_CONFIRMATIONS=1
+# TICKBOX_ANCHOR=<TickboxAnchor address> and ANCHOR_KEY=<anchorer wallet key> live here, mode 0600, owned by root:
+EnvironmentFile=/etc/tickbox/anchor.env
+ExecStart=/usr/bin/node /opt/tickbox/contracts/scripts/anchor.js
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/tickbox
+PrivateTmp=true
