@@ -36,7 +36,7 @@ export const Teaser: React.FC = () => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig(); const t = f / fps;
   const sec = Math.floor(f / fps);
   return (
-    <NightStage letterbox={interpolate(f, [0, 40, 320, 360], [120, 0, 0, 0], { extrapolateRight: "clamp" })} terrain horizon={0.66}>
+    <NightStage letterbox={interpolate(f, [0, 40, 320, 360], [120, 0, 0, 0], { extrapolateRight: "clamp" })} terrain horizon={0.84}>
       <Push dur={360} to={1.08}>
         <Sequence durationInFrames={100}>
           <SceneFade dur={100}>
@@ -49,7 +49,7 @@ export const Teaser: React.FC = () => {
         <Sequence from={90} durationInFrames={190}>
           <SceneFade dur={190}>
             <HeroCube t={t} assemble={prog(f, 92, 160)} glow={prog(f, 130, 190)} orbits={prog(f, 150, 190)} cy={430} />
-            <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 150 }}>
+            <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 230 }}>
               <Words text={"Something is ~ticking."} at={70} size={84} align="center" />
             </AbsoluteFill>
           </SceneFade>
