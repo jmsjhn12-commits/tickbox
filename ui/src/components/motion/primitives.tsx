@@ -2,7 +2,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { gsap, reduced } from "@/lib/motion";
 
-/** Heading split into masked words; LandingMotion slides the words up. Lines are separate array items. */
+/** Heading split into words (no clipping mask, so a word is never shown cut in half); LandingMotion fades them in. */
 export function Split({ lines, as: Tag = "h2", className = "", hero = false }: { lines: string[]; as?: "h1" | "h2" | "h3"; className?: string; hero?: boolean }) {
   return (
     <Tag className={className} {...(hero ? { "data-hero-line": "" } : { "data-split": "" })}>
@@ -12,7 +12,7 @@ export function Split({ lines, as: Tag = "h2", className = "", hero = false }: {
           {line.split(" ").map((w, wi) => (
             <Fragment key={wi}>
               {wi > 0 && " "}
-              <span className="inline-block overflow-hidden pb-[0.1em] -mb-[0.1em] align-bottom"><span className="sw inline-block will-change-transform">{w}</span></span>
+              <span className="inline-block"><span className={`sw inline-block will-change-transform${w.startsWith("~") ? " text-fade" : ""}`}>{w.replace(/^~/, "")}</span></span>
             </Fragment>
           ))}
         </Fragment>

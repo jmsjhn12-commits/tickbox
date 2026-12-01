@@ -1,6 +1,7 @@
 "use client";
+import Backdrop from "@/components/Backdrop";
 import { useEffect, useState } from "react";
-import { copyText } from "@/lib/site";
+import { copyText, SITE } from "@/lib/site";
 import { getNode, getStats, type NodeInfo, type Stats } from "@/lib/api";
 
 export function Logo({ size = 28 }: { size?: number }) {
@@ -59,19 +60,36 @@ export function useNode() {
   return node;
 }
 
-export function SubNav({ active }: { active?: "play" | "scan" | "fund" | "docs" }) {
-  const links = [["play", "/play/", "Play"], ["scan", "/scan/", "Scan"], ["fund", "/fund/", "Fund"], ["docs", "/docs/", "Docs"]] as const;
+// Same short nav as the landing page: Docs, Pricing, Live, FAQ, GitHub, X and Start; a menu button below lg.
+const NAV: [string, string, string][] = [["docs", "/docs/", "Docs"], ["pricing", "/#pricing", "Pricing"], ["live", "/#live", "Live"], ["faq", "/#faq", "FAQ"]];
+export function SubNav({ active }: { active?: string }) {
+  const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-3 z-40 px-3 sm:px-4">
-      <nav className="mx-auto flex h-14 max-w-[1180px] items-center justify-between rounded-full border border-line bg-card/85 pr-2 pl-4 shadow-soft backdrop-blur-md">
-        <a href="/" className="flex items-center gap-2 text-[15px] font-semibold tracking-tight"><Logo size={26} /> Tickbox</a>
-        <div className="flex items-center gap-0.5 sm:gap-1">
-          {links.map(([k, href, label]) => (
-            <a key={k} href={href} className={`rounded-full px-2.5 py-1.5 text-[13px] sm:px-3 ${active === k ? "bg-soft font-medium text-ink" : "text-mute hover:text-ink"}`}>{label}</a>
+    <header className="sticky top-3 z-40 px-2 sm:px-3">
+      <nav className="mx-auto flex h-14 max-w-full items-center justify-between rounded-full border border-line bg-card/85 pr-2 pl-4 shadow-soft backdrop-blur-md">
+        <a href="/" className="flex min-h-11 items-center gap-2 text-[15px] font-semibold tracking-tight"><Logo size={26} /> <span className="max-[359px]:hidden">Tickbox</span></a>
+        <div className="hidden items-center gap-1 lg:flex">
+          {NAV.map(([k, href, label]) => (
+            <a key={k} href={href} aria-current={active === k ? "page" : undefined} className={`rounded-full px-3 py-1.5 text-[13px] transition-colors hover:text-ink ${active === k ? "bg-soft font-medium text-ink" : "text-mute"}`}>{label}</a>
           ))}
-          <a href="https://x.com/tickboxcloud" aria-label="X" className="ml-1 hidden rounded-full p-2 text-mute hover:text-ink sm:block"><IconX className="size-4" /></a>
+        </div>
+        <div className="flex items-center gap-1">
+          <a href={SITE.github} aria-label="GitHub" className="hidden size-10 place-items-center rounded-full text-mute transition hover:bg-soft hover:text-ink sm:grid"><IconGitHub className="size-4" /></a>
+          <a href={SITE.x} aria-label="X" className="hidden size-10 place-items-center rounded-full text-mute transition hover:bg-soft hover:text-ink sm:grid"><IconX className="size-4" /></a>
+          <a href="/play/" aria-current={active === "play" ? "page" : undefined} className="btn-dark h-11 px-5 lg:h-10">Start</a>
+          <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="sub-menu" onClick={() => setOpen((o) => !o)}
+            className="grid size-11 place-items-center rounded-full border border-line bg-card transition hover:bg-soft active:scale-95 lg:hidden">
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>{open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
+          </button>
         </div>
       </nav>
+      <div id="sub-menu" className={`mx-auto mt-2 grid origin-top gap-1 rounded-[20px] border border-line bg-card/95 p-3 shadow-lift backdrop-blur-xl transition-all duration-300 lg:hidden ${open ? "scale-100 opacity-100" : "pointer-events-none invisible scale-95 opacity-0"}`}>
+        {NAV.map(([k, href, label]) => <a key={k} href={href} className="flex min-h-11 items-center rounded-full px-4 text-[15px] text-mute transition-colors hover:bg-soft hover:text-ink">{label}</a>)}
+        <div className="mt-1 flex gap-2 border-t border-line px-1 pt-3">
+          <a href={SITE.github} className="btn-light h-11 flex-1"><IconGitHub className="size-4" />GitHub</a>
+          <a href={SITE.x} className="btn-light h-11 flex-1"><IconX className="size-4" />X</a>
+        </div>
+      </div>
     </header>
   );
 }
@@ -94,33 +112,39 @@ export function Clock() {
 
 export function Footer() {
   const cols: [string, [string, string][]][] = [
-    ["Product", [["Playground", "/play/"], ["Scan", "/scan/"], ["Fund account", "/fund/"], ["Pricing", "/#pricing"]]],
-    ["Developers", [["Docs", "/docs/"], ["MCP server", "/docs/#mcp"], ["npm", "https://www.npmjs.com/package/tickbox"], ["GitHub", "https://github.com/jmsjhn12-commits/tickbox"]]],
-    ["Token", [["$TICK on Pons", process.env.NEXT_PUBLIC_PONS_URL || "https://ponsfamily.com/launchpad"], ["Robinhood Chain", "https://robin.etherscan.io"], ["X", "https://x.com/tickboxcloud"]]],
+    ["Product", [["Start", "/#start"], ["Start in your browser", "/play/"], ["Pricing", "/#pricing"], ["Scan receipts", "/scan/"], ["Fund account", "/fund/"], ["Status", "/status/"]]],
+    ["Learn", [["How it works", "/#how"], ["Principles", "/#principles"], ["Use cases", "/#usecases"], ["Stack", "/#stack"], ["Specification", "/#spec"], ["FAQ", "/#faq"]]],
+    ["Developers", [["Docs", "/docs/"], ["MCP server", "/docs/#mcp"], ["Changelog", "/changelog/"], ["npm", SITE.npm], ["GitHub", SITE.github]]],
+    ["Trust", [["Security", "/security/"], ["Terms", "/terms/"], ["Privacy", "/privacy/"], ["Report a vulnerability", SITE.securityReport]]],
   ];
   return (
     <footer className="shell pb-8">
       <div className="panel px-6 py-10 sm:px-10">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <Backdrop v={2} quiet />
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2 text-[15px] font-semibold"><Logo size={26} /> Tickbox</div>
             <p className="mt-3 max-w-[280px] text-[14px] leading-relaxed text-mute">Compute measured by the second. Paid in USDG, proven by signed receipts.</p>
+            <div className="mt-5 max-w-[300px] rounded-[14px] border border-line bg-card p-3.5">
+              <a href={SITE.pons || "https://ponsfamily.com/launchpad"} className="text-[13px] font-medium underline-offset-4 hover:underline">${SITE.ticker} on Pons</a>
+              <p className="mt-1 text-[12px] leading-relaxed text-mute">${SITE.ticker} is a community token, not an investment product, and gives no access, discount or priority on compute. Compute is always paid in USDG.</p>
+            </div>
           </div>
           {cols.map(([h, items]) => (
-            <div key={h}>
+            <nav key={h} aria-label={h}>
               <div className="text-[13px] font-semibold">{h}</div>
-              <ul className="mt-3 space-y-2">
-                {items.map(([l, href]) => <li key={l}><a href={href} className="text-[13px] text-mute hover:text-ink">{l}</a></li>)}
+              <ul className="mt-2">
+                {items.map(([l, href]) => <li key={l}><a href={href} className="inline-flex min-h-9 items-center text-[13px] text-mute transition-colors hover:text-ink hover:underline hover:underline-offset-4">{l}</a></li>)}
               </ul>
-            </div>
+            </nav>
           ))}
         </div>
         <div className="mt-10 flex flex-col gap-3 border-t border-line pt-6 text-[12px] text-mute sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 Tickbox. Open source under the MIT license.</span>
-          <span className="flex items-center gap-4">
+          <span className="flex items-center gap-2">
             <Clock />
-            <a href="https://x.com/tickboxcloud" aria-label="X" className="hover:text-ink"><IconX className="size-4" /></a>
-            <a href="https://github.com/jmsjhn12-commits/tickbox" aria-label="GitHub" className="hover:text-ink"><IconGitHub className="size-4" /></a>
+            <a href={SITE.x} aria-label="X" className="grid size-11 place-items-center rounded-full transition hover:bg-soft hover:text-ink"><IconX className="size-4" /></a>
+            <a href={SITE.github} aria-label="GitHub" className="grid size-11 place-items-center rounded-full transition hover:bg-soft hover:text-ink"><IconGitHub className="size-4" /></a>
           </span>
         </div>
       </div>

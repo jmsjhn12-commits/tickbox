@@ -199,7 +199,7 @@ export default function Scan() {
 
   return (
     <>
-      <div className="px-1">
+      <div className="px-3 sm:px-6">
         <div className="flex items-center gap-2 font-mono text-[12px] text-mute">
           <LiveDot on={!!stats && !error} /> {error ? "OFFLINE" : "LIVE"} · {API.replace(/^https?:\/\//, "")} {at && <>· updated {at.toLocaleTimeString()}</>}
         </div>

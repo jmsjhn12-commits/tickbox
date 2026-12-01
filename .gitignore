@@ -12,3 +12,6 @@ ui/.next/
 ui/out/
 ui/tsconfig.tsbuildinfo
 !.env.example
+
+# marketing content (renders + posting plan), kept local
+content/

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageParticles from "@/components/PageParticles";
 import { Footer, SubNav } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Tickbox Docs", description: "CLI, SDK, HTTP API, receipts, funding and the MCP server for Tickbox per-second compute." };
@@ -30,15 +31,17 @@ function Table({ head, rows }: { head: string[]; rows: (string | React.ReactNode
 export default function Docs() {
   return (
     <>
+      <PageParticles />
       <SubNav active="docs" />
       <main className="shell py-8">
-        <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
-          <aside className="lg:sticky lg:top-24 lg:self-start">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
+          <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
             <nav className="panel flex gap-1 overflow-x-auto p-2 lg:flex-col">
               {TOC.map(([id, l]) => <a key={id} href={`#${id}`} className="rounded-full px-3 py-1.5 text-[13px] whitespace-nowrap text-mute hover:bg-soft hover:text-ink">{l}</a>)}
             </nav>
           </aside>
-          <article className="panel min-w-0 px-5 py-10 sm:px-10">
+          <article className="panel isolate min-w-0 px-5 py-10 sm:px-10">
+            <PageParticles height={210} horizonAt={0.12} />
             <div className="eyebrow">Docs</div>
             <h1 className="h-section mt-2 mb-10">Tickbox documentation</h1>
 
@@ -122,7 +125,7 @@ npx tickbox verify https://api.tickbox.cloud/v1/receipts/0x…`}</Code>
             </Sec>
 
             <Sec id="subkeys" title="Agent keys">
-              <p>Give every agent its own key: <strong>a spend limit, an expiry, the workers it may use, revoke anytime</strong>. Sessions it opens are paid by your account, and its receipts carry a <C>key</C> field. An agent key cannot make or list other keys. You can also create them on the <a className="underline" href="/play/">Playground</a>.</p>
+              <p>Give every agent its own key: <strong>a spend limit, an expiry, the workers it may use, revoke anytime</strong>. Sessions it opens are paid by your account, and its receipts carry a <C>key</C> field. An agent key cannot make or list other keys. You can also create them on the <a className="underline" href="/play/">Start in your browser</a>.</p>
               <Code>{`tickbox keys create --budget 1.00 --expires 24h --workers python,shell --label my-agent
 tickbox keys list
 tickbox keys revoke 0x…

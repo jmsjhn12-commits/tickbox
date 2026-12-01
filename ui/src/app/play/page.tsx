@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import PageParticles from "@/components/PageParticles";
 import { Footer, SubNav } from "@/components/ui";
 import Playground from "./Playground";
 
-export const metadata: Metadata = { title: "Tickbox Playground", description: "Run code in a real Tickbox sandbox from your browser, metered by the second." };
+export const metadata: Metadata = { title: "Start · Tickbox", description: "Run code in a real Tickbox sandbox from your browser, metered by the second." };
 
 export default function PlayPage() {
   return (
     <>
+      <PageParticles />
       <SubNav active="play" />
       <main className="shell py-8">
-        <div className="mb-6 px-1">
-          <div className="eyebrow">Playground</div>
+        <div className="mb-6 px-3 sm:px-6">
+          <div className="eyebrow">Start · in your browser</div>
           <h1 className="h-section mt-2">Run code in the sandbox.</h1>
           <p className="mt-3 max-w-[640px] text-[15px] leading-relaxed text-mute">This page makes an account key in your browser, signs every request, pays by the second and checks the receipt the node signs. Nothing to install.</p>
         </div>

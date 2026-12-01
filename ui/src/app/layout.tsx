@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight, Geist_Mono } from "next/font/google";
+import { Outfit, DM_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 
-const sans = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const sans = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
+const mono = DM_Mono({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-dm-mono", display: "swap" });
 
 const title = "Tickbox · Per-second compute for agents";
 const description = "Rent a sealed Linux sandbox by the second, pay in USDG on Robinhood Chain, and get a signed receipt for every session.";
@@ -25,7 +25,10 @@ export const viewport: Viewport = { themeColor: "#EDEDED", width: "device-width"
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-      <body><SmoothScroll />{children}</body>
+      <body>
+        <noscript><style>{".intro-overlay{display:none!important}"}</style></noscript>
+        <SmoothScroll />{children}
+      </body>
     </html>
   );
 }

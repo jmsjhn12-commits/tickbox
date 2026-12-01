@@ -3,6 +3,8 @@ import { Composition, Still, AbsoluteFill } from "remotion";
 import { Promo, PROMO_FRAMES } from "./Promo";
 import { CubeMark, Wordmark } from "./Logo";
 import { sans, C } from "./fonts";
+import { XBannerV2, WordmarkOutfit } from "./Banner";
+import { XRoot } from "./x/XRoot";
 
 const Mark: React.FC<{ tone: "light" | "dark" }> = ({ tone }) => (
   <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}><CubeMark size={940} tone={tone} id="mk" /></AbsoluteFill>
@@ -57,5 +59,9 @@ export const Root: React.FC = () => (
     <Still id="WordmarkDark" component={() => <WordmarkStill tone="dark" />} width={1600} height={480} />
     <Still id="XBanner" component={Banner} width={1500} height={500} />
     <Still id="Social" component={Social} width={1280} height={640} />
+    <Still id="XBannerV2" component={XBannerV2} width={1500} height={500} />
+    <Still id="WordmarkOutfitLight" component={() => <WordmarkOutfit tone="light" />} width={1600} height={480} />
+    <XRoot />
+    <Still id="WordmarkOutfitDark" component={() => <WordmarkOutfit tone="dark" />} width={1600} height={480} />
   </>
 );

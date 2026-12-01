@@ -1,8 +1,9 @@
 "use client";
+import Backdrop from "@/components/Backdrop";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Copy, useNode } from "@/components/ui";
 import { CountUp, Split, Typewriter } from "@/components/motion/primitives";
-import { SPEC_FALLBACK } from "@/lib/site";
+import { SITE, SPEC_FALLBACK } from "@/lib/site";
 import { gsap, ScrollTrigger, reduced } from "@/lib/motion";
 
 /* ---------- glyphs + clay pieces: one grayscale porcelain family ---------- */
@@ -52,7 +53,7 @@ export function Principles() {
   const items = [
     ["Nothing leaves the box.", "Each session gets a fresh sandbox: no network, a read-only system, no root. Its folder is wiped the moment it stops."],
     ["Pay for the seconds you use.", "Your budget is held when the session opens. On stop the node keeps what the seconds cost and returns the rest at once."],
-    ["Every session ends in proof.", "The node signs a receipt with its own key, and every minute it seals new receipts into a Merkle root anchored on Robinhood Chain. Change one digit and tickbox verify fails."],
+    ["Every session ends in proof.", "The node signs a receipt with its own key, and every hour it seals new receipts into a Merkle root anchored on Robinhood Chain. Change one digit and tickbox verify fails."],
   ];
   const lines: [string, string?][] = [
     ["$ npx tickbox run --cloud --worker python --budget 0.02 \\", "text-white/45"], ["    -- python3 -c \"print(6*7)\"", "text-white/45"],
@@ -62,8 +63,9 @@ export function Principles() {
   return (
     <section id="principles" className="shell mt-6 scroll-mt-24">
       <div className="panel grid gap-12 px-5 py-14 sm:px-12 sm:py-20 lg:grid-cols-[1fr_1.05fr]">
+        <Backdrop v={1} />
         <div>
-          <div className="eyebrow">01 · Principles</div>
+          <div className="eyebrow">Principles</div>
           <Split lines={["Built deliberately,", "billed honestly."]} className="h-section mt-4" />
           <ol data-stagger className="mt-10 space-y-7">
             {items.map(([h, p], i) => (
@@ -161,9 +163,10 @@ export function Focus() {
   return (
     <section id="focus" className="shell mt-6 scroll-mt-24">
       <div className="panel px-5 py-14 sm:px-12 sm:py-20">
+        <Backdrop v={2} />
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <div className="eyebrow">02 · Focus</div>
+            <div className="eyebrow">Focus</div>
             <Split lines={["Everything a session needs.", "Nothing it doesn't."]} className="h-section mt-4" />
           </div>
           <p data-reveal className="max-w-[360px] text-[15px] leading-relaxed text-mute">Four pieces, each doing one job: run the code, prove who asked, take the payment, keep the proof.</p>
@@ -259,10 +262,11 @@ export function Stack() {
     <section ref={section} id="stack" className="mt-6 scroll-mt-0">
       <div className={`shell ${mode === "carousel" ? "flex h-[100svh] flex-col justify-center pt-[76px] pb-4" : ""}`}>
         <div className={`panel relative overflow-hidden px-5 sm:px-12 ${mode === "carousel" ? "flex h-full max-h-[860px] flex-col py-8" : "py-14 sm:py-20"}`}>
+          <Backdrop v={3} />
           <div className="dots pointer-events-none absolute inset-0 opacity-60" />
           <div className="relative flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
-              <div className="eyebrow">03 · Stack</div>
+              <div className="eyebrow">Stack</div>
               <Split lines={["What a session is made of."]} className="h-section mt-4" />
             </div>
             <p className="max-w-[340px] text-[15px] leading-relaxed text-mute">Three workers, two layers of isolation, one signature scheme and one settlement chain. Scroll through them.</p>
@@ -277,12 +281,22 @@ export function Stack() {
                   </div>
                 ))}
               </div>
-              <div className="relative flex items-center gap-4 rounded-[18px] border border-line bg-card/90 p-4 shadow-soft backdrop-blur sm:max-w-[520px]">
-                <div className="clay grid size-12 shrink-0 place-items-center rounded-[14px] font-mono text-[13px]">0{idx + 1}</div>
-                <div className="min-w-0 flex-1">
-                  <div key={cur[1]} className="row-in"><span className="text-[16px] font-semibold">{cur[1]}</span><span className="ml-2 font-mono text-[11px] text-mute uppercase">{cur[2]}</span></div>
-                  <div key={cur[1] + "d"} className="row-in truncate text-[13px] text-mute" style={{ animationDelay: "60ms" }}>{cur[4]}</div>
-                  <div className="mt-2 h-1 overflow-hidden rounded-full bg-line"><div ref={bar} className="h-full origin-left rounded-full bg-ink" style={{ transform: "scaleX(0)" }} /></div>
+              <div className="relative flex items-stretch gap-3">
+                <div className="flex flex-1 items-center gap-4 rounded-[18px] border border-line bg-card/90 p-4 shadow-soft backdrop-blur sm:max-w-[520px]">
+                  <div className="clay grid size-12 shrink-0 place-items-center rounded-[14px] font-mono text-[13px]">0{idx + 1}</div>
+                  <div className="min-w-0 flex-1">
+                    <div key={cur[1]} className="row-in"><span className="text-[16px] font-semibold">{cur[1]}</span><span className="ml-2 font-mono text-[11px] text-mute uppercase">{cur[2]}</span></div>
+                    <div key={cur[1] + "d"} className="row-in truncate text-[13px] text-mute" style={{ animationDelay: "60ms" }}>{cur[4]}</div>
+                    <div className="mt-2 h-1 overflow-hidden rounded-full bg-line"><div ref={bar} className="h-full origin-left rounded-full bg-ink" style={{ transform: "scaleX(0)" }} /></div>
+                  </div>
+                </div>
+                <div className="hidden flex-1 grid-cols-4 gap-3 lg:grid">
+                  {([["3", "workers"], ["2", "isolation layers"], ["1", "signature scheme"], ["1", "settlement chain"]] as const).map(([n, l]) => (
+                    <div key={l} className="flex flex-col justify-between rounded-[18px] border border-line bg-card/90 p-4 shadow-soft backdrop-blur">
+                      <span className="font-mono text-[26px] leading-none font-medium tracking-[-0.03em]">{n}</span>
+                      <span className="text-[12px] leading-tight text-mute">{l}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </>
@@ -299,29 +313,28 @@ export function Stack() {
 
 /* ---------- pricing ---------- */
 export function Pricing() {
-  const node = useNode();
   const plans = [
     { name: "Local", price: "Free", unit: "on your machine", dark: false, feats: ["Same metering and receipts", "settlement: local", "No funds, no account needed", "Great for CI and testing"], cta: ["Read the docs", "/docs/#local"] },
-    { name: "Cloud", price: "0.0004", unit: "USDG per second", dark: true, feats: ["Sealed sandbox, no network", "Unused budget refunded at once", `Free trial ${node?.trial?.amount ? Number(node.trial.amount).toFixed(2) : "0.02"} USDG (~50 s)`, "Signed receipt, settlement: ledger"], cta: ["Start a session", "#start"] },
-    { name: "Agents · MCP", price: "0.10", unit: "USDG cap per run", dark: false, feats: ["8 tools for Claude, Cursor & co", "Files in and out of /work", "Spend cap per run, configurable", "Receipts verified for the agent"], cta: ["MCP setup", "/docs/#mcp"] },
+    { name: "Cloud", price: SPEC_FALLBACK.rate, unit: "USDG per second", dark: true, feats: ["Sealed sandbox, no network", "Unused budget refunded at once", "Free trial 0.02 USDG (~50 s)", "Signed receipt, settlement: ledger"], cta: ["Start", "#start"] },
+    { name: "Agents · MCP", price: SPEC_FALLBACK.mcpCap, unit: "USDG cap per run", dark: false, feats: ["8 tools for Claude, Cursor & co", "Files in and out of /work", "Spend cap per run, configurable", "Receipts verified for the agent"], cta: ["MCP setup", "/docs/#mcp"] },
   ];
   return (
     <section id="pricing" className="shell mt-6 scroll-mt-24">
       <div className="panel px-5 py-14 sm:px-12 sm:py-20">
+        <Backdrop v={0} />
         <div className="text-center">
-          <div className="eyebrow">04 · Pricing</div>
+          <div className="eyebrow">Pricing</div>
           <Split lines={["One rate.", "Billed by the second."]} className="h-section mt-4" />
           <p data-reveal className="mx-auto mt-5 max-w-[520px] text-[15px] leading-relaxed text-mute">No plans to outgrow. Run it free on your own machine, or rent the sealed box and pay only for the seconds it was up.</p>
         </div>
         <div data-stagger className="mx-auto mt-14 grid max-w-[1000px] items-center gap-4 lg:grid-cols-3">
           {plans.map((p) => (
-            <div key={p.name} className={`lift rounded-[22px] p-7 ${p.dark ? "bg-ink text-white shadow-lift lg:-my-5 lg:py-11" : "card"}`}>
+            <div key={p.name} className={`lift rounded-[22px] p-7 ${p.dark ? "bg-[#0a0a0a] text-white shadow-lift lg:-my-5 lg:py-11" : "card"}`}>
               <div className="flex items-center justify-between">
                 <span className={`text-[14px] font-medium ${p.dark ? "text-white/70" : "text-mute"}`}>{p.name}</span>
-                {p.dark && <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px]">Most used</span>}
               </div>
               <div className="mt-5 flex items-baseline gap-2">
-                <span className="text-[44px] font-semibold tracking-[-0.04em]">{p.price === "Free" ? "Free" : <CountUp value={p.price} />}</span>
+                <span className="text-[44px] font-semibold tracking-[-0.04em] tabular-nums">{p.price}</span>
                 <span className={`text-[13px] ${p.dark ? "text-white/60" : "text-mute"}`}>{p.unit}</span>
               </div>
               <ul className="mt-6 space-y-3">
@@ -331,6 +344,7 @@ export function Pricing() {
             </div>
           ))}
         </div>
+        <p className="mx-auto mt-10 max-w-[1000px] text-center font-mono text-[12.5px] text-mute">Max {SPEC_FALLBACK.maxBudget} USDG per session (~{SPEC_FALLBACK.maxMinutes} min) · closes after {SPEC_FALLBACK.idle} s idle.</p>
       </div>
     </section>
   );
@@ -375,7 +389,7 @@ function NodeGraph() {
         <path key={p.key} id={`e-${p.key}`} className="edge" d={p.d} pathLength={1} strokeDasharray="1" strokeDashoffset="1" fill="none"
           stroke={MAIN_EDGES.has(p.key) ? "#111" : "#bdbdbd"} strokeWidth={MAIN_EDGES.has(p.key) ? 1.6 : 1.1} />
       ))}
-      {drawn && paths.filter((p) => MAIN_EDGES.has(p.key)).map((p, i) => (
+      {drawn && !reduced() && paths.filter((p) => MAIN_EDGES.has(p.key)).map((p, i) => (
         <circle key={p.key} r="4.5" fill="#111">
           <animateMotion dur={`${2.2 + i * 0.4}s`} repeatCount="indefinite" begin={`${i * 0.5}s`}><mpath href={`#e-${p.key}`} /></animateMotion>
           <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur={`${2.2 + i * 0.4}s`} begin={`${i * 0.5}s`} repeatCount="indefinite" />
@@ -386,7 +400,7 @@ function NodeGraph() {
           <g className="gnode" filter="url(#soft)">
             <circle cx={n.x} cy={n.y} r={n.r} fill={`url(#${n.dark ? "clayD" : "clayL"})`} />
             <circle cx={n.x} cy={n.y} r={n.r - 0.5} fill="none" stroke={n.dark ? "#ffffff22" : "#0000000d"} />
-            {n.r > 15 && drawn && <circle cx={n.x} cy={n.y} r={n.r + 8} fill="none" stroke="#111" strokeOpacity=".15"><animate attributeName="r" values={`${n.r + 2};${n.r + 16}`} dur="2.4s" repeatCount="indefinite" /><animate attributeName="stroke-opacity" values=".25;0" dur="2.4s" repeatCount="indefinite" /></circle>}
+            {n.r > 15 && drawn && !reduced() && <circle cx={n.x} cy={n.y} r={n.r + 8} fill="none" stroke="#111" strokeOpacity=".15"><animate attributeName="r" values={`${n.r + 2};${n.r + 16}`} dur="2.4s" repeatCount="indefinite" /><animate attributeName="stroke-opacity" values=".25;0" dur="2.4s" repeatCount="indefinite" /></circle>}
           </g>
           {n.label && (() => {
             // key: above its node (edges leave it down/right); vault: right; node + receipt: below
@@ -407,25 +421,27 @@ function NodeGraph() {
 }
 export function Spec() {
   const node = useNode();
-  const rate = node ? Number(node.rate).toString() : SPEC_FALLBACK.rate;
-  const spec: [string, React.ReactNode, string][] = [
-    ["Rate", <><CountUp value={rate} /> USDG</>, "Per started second of a session."],
-    ["Budget", <><CountUp value={node ? Number(node.maxBudget) : SPEC_FALLBACK.maxBudget} /> USDG</>, "The most one session can hold. Unused budget is refunded."],
-    ["Memory", <><CountUp value={150} /> MB</>, "Hard limit. A command that goes over is stopped."],
-    ["CPU", <><CountUp value="0.5" /> core</>, `At most ${SPEC_FALLBACK.pids} processes and ${SPEC_FALLBACK.fileSize} per file.`],
-    ["Network", "None", "No traffic in or out of the sandbox."],
-    ["Idle", <><CountUp value={node?.idleSeconds ?? SPEC_FALLBACK.idle} /> s</>, "A session with no command running closes itself."],
-    ["Chain", <CountUp value={node?.deposit?.chainId ?? SPEC_FALLBACK.chainId} format={(n) => String(Math.round(n))} />, `Robinhood Chain. Deposits count after ${node?.deposit?.confirmations ?? SPEC_FALLBACK.confirmations} confirmations.`],
+  const S = SPEC_FALLBACK;
+  const spec: [string, string, string][] = [
+    ["Rate", `${S.rate} USDG`, "Per started second of a session."],
+    ["Budget", `${S.maxBudget} USDG`, `The most one session can hold (~${S.maxMinutes} min). Unused budget is refunded.`],
+    ["Memory", S.memory, "Hard limit. A command that goes over is stopped."],
+    ["CPU", S.cpu, `At most ${S.pids} processes and ${S.fileSize} per file.`],
+    ["Network", S.network, "No traffic in or out of the sandbox."],
+    ["Idle", `${S.idle} s`, "A session with no command running closes itself."],
+    ["Cold start", `${SITE.coldStartP50} ms`, "Box ready in this time (p50), from create to first command."],
+    ["Chain", String(S.chainId), `Robinhood Chain. Deposits count after ${S.confirmations} confirmations.`],
   ];
   return (
     <section id="spec" className="shell mt-6 scroll-mt-24">
       <div className="panel grid items-center gap-10 px-5 py-14 sm:px-12 sm:py-20 lg:grid-cols-[0.95fr_1.05fr]">
+        <Backdrop v={4} quiet />
         <div data-reveal className="tile relative grid place-items-center overflow-hidden p-6 sm:p-10">
           <div className="dots absolute inset-0" />
           <div className="relative w-full"><NodeGraph /></div>
         </div>
         <div>
-          <div className="eyebrow">05 · Specification</div>
+          <div className="eyebrow">Specification</div>
           <Split lines={["Node", "specification."]} className="h-section mt-4" />
           <div data-stagger className="mt-8 overflow-hidden rounded-[18px] border border-line">
             {spec.map(([k, v, d]) => (
@@ -436,7 +452,7 @@ export function Spec() {
               </div>
             ))}
           </div>
-          <div className="mt-3 text-right font-mono text-[11px] text-mute">{node ? `live from node ${node.node.id.slice(0, 10)}…` : "defaults"}</div>
+          <div className="mt-3 text-right font-mono text-[11px] text-mute">Published limits of the public node{node ? ` · ${node.node.id.slice(0, 10)}…` : ""}</div>
         </div>
       </div>
     </section>
@@ -507,9 +523,10 @@ export function Start() {
   return (
     <section id="start" className="shell mt-6 scroll-mt-24">
       <div className="panel grid gap-10 px-5 py-14 sm:px-12 sm:py-20 lg:grid-cols-[0.85fr_1.15fr]">
+        <Backdrop v={5} quiet />
         <div>
-          <div className="eyebrow">06 · Start</div>
-          <Split lines={["Start a session."]} className="h-section mt-4" />
+          <div className="eyebrow">Start</div>
+          <Split lines={["Start."]} className="h-section mt-4" />
           <div data-stagger>
             <p className="mt-5 text-[15.5px] leading-relaxed text-mute">Choose where it runs, pick a worker and type the command. You get the exact line to paste into any terminal with Node 18 or newer.</p>
             <p className="mt-3 text-[15.5px] leading-relaxed text-mute">The first run creates your key in <span className="font-mono text-ink">~/.tickbox</span> and prints your account. New accounts get 0.02 USDG of free cloud time. After that, fund the account with USDG.</p>
@@ -531,7 +548,7 @@ export function Start() {
               </button>
             ))}
           </div>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid gap-3 lg:grid-cols-2">
             <label className="block">
               <span className="text-[13px] font-medium text-mute">Worker</span>
               <select value={worker} onChange={(e) => setWorker(e.target.value)} className="field mt-1.5">
