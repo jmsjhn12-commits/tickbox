@@ -1,7 +1,7 @@
 # Tickbox — draft post X
 
 Lampirkan `video/tickbox-promo-16x9.mp4` (atau `tickbox-promo-1x1.mp4` untuk feed mobile).
-Ganti `<CA>` dan link Pons setelah $TICK launch. Semua post di bawah 280 karakter.
+$TICK sudah launch, CA dan link Pons di bawah sudah terisi. Semua post di bawah 280 karakter.
 
 ## 1. Launch (pinned)
 
@@ -31,8 +31,8 @@ Change one digit and it fails. Check it in your browser at tickbox.cloud/scan �
 
 $TICK is live on Pons 🧊✓
 
-CA: <CA>
-Trade: <PONS_LINK>
+CA: 0xDe2Ec8783E7bCfb92960e9198975dB8674185Ac4
+Trade: https://ponsfamily.com/launchpad/0xDe2Ec8783E7bCfb92960e9198975dB8674185Ac4
 
 Compute that ticks by the second → tickbox.cloud
 

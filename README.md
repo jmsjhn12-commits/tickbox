@@ -13,7 +13,11 @@
   <a href="https://tickbox.cloud/scan">Scan</a> ·
   <a href="https://tickbox.cloud/docs">Docs</a> ·
   <a href="https://x.com/tickboxcloud">X</a> ·
-  <b>$TICK</b>
+  <a href="https://ponsfamily.com/launchpad/0xDe2Ec8783E7bCfb92960e9198975dB8674185Ac4"><b>$TICK</b></a>
+</p>
+
+<p align="center">
+  <b>$TICK CA</b> (Robinhood Chain, Pons): <code>0xDe2Ec8783E7bCfb92960e9198975dB8674185Ac4</code>
 </p>
 
 ---
