@@ -59,6 +59,14 @@ test("no balance, no session", async () => {
   await assert.rejects(c.open({ budget: "0.1" }), (e) => e.status === 402);
 });
 
+test("a budget above the balance is lowered to the balance", async () => {
+  const c = await funded("0.02");
+  const s = await c.open({ worker: "shell", budget: "0.24" });
+  assert.equal((await c.balance()).held, "0.020000");
+  const r = await s.stop();
+  assert.equal(verifyReceipt(r).ok, true);
+});
+
 test("budget limits are enforced", async () => {
   const c = await funded("50");
   await assert.rejects(c.open({ budget: "11" }), /maximum/);

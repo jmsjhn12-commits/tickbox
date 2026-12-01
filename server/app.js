@@ -173,7 +173,13 @@ export function createApp({ ledger, runner, key, trial = null, rate = "0.0004", 
       if (act.key?.workers && !act.key.workers.split(",").includes(worker)) throw http(403, `this key may only use: ${act.key.workers.split(",").join(", ")}`);
       if (allowed && !allowed(act.payer)) throw http(403, `this node is private: ask its operator to allow account ${act.payer}`);
       const acct = act.key ? ledger.account(act.payer) : ledger.ensure(who.account, who.pub);
-      if (!act.key) grant(acct, req);
+      if (!act.key) {
+        grant(acct, req);
+        // a budget above what the account holds is lowered to what it holds (whole seconds), so a first run on the free
+        // trial works with the CLI's default budget. The budget is a ceiling: lowering it never charges more.
+        const room = ((ledger.account(acct.id)?.balance ?? 0n) / rateM) * rateM;
+        if (budget > room && room >= minBudgetM) budget = room;
+      }
       // one open session per account, and one per sub-key: each agent gets its own slot
       if (ledger.countOpenFor(acct.id, act.key?.id) >= maxPerAccount) throw http(429, maxPerAccount === 1 ? `you already have a session open; close it first (one per ${act.key ? "key" : "account"})` : `at most ${maxPerAccount} open sessions per ${act.key ? "key" : "account"}`);
       const id = "0x" + randomBytes(32).toString("hex");
