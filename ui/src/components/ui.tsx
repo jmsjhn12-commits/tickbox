@@ -110,6 +110,30 @@ export function Clock() {
   return <span className="font-mono tabular-nums">{t}</span>;
 }
 
+type TokenInfo = { ca?: string; pons?: string };
+/** $TICK card. The CA is published by the admin panel as /token.json, so it can go live without a rebuild. */
+function TokenCard() {
+  const [t, setT] = useState<TokenInfo>({ ca: SITE.tokenCa || undefined, pons: SITE.pons || undefined });
+  useEffect(() => {
+    fetch("/token.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j: TokenInfo | null) => {
+      if (j && typeof j.ca === "string" && /^0x[0-9a-fA-F]{40}$/.test(j.ca)) setT({ ca: j.ca, pons: typeof j.pons === "string" && j.pons.startsWith("https://") ? j.pons : undefined });
+    }).catch(() => {});
+  }, []);
+  const pons = t.pons || "https://ponsfamily.com/launchpad";
+  return (
+    <div className="mt-5 max-w-[300px] rounded-[14px] border border-line bg-card p-3.5">
+      <a href={pons} className="text-[13px] font-medium underline-offset-4 hover:underline">${SITE.ticker} on Pons</a>
+      {t.ca && (
+        <div className="mt-2 flex items-center gap-2">
+          <code className="min-w-0 flex-1 truncate rounded-[8px] bg-soft px-2 py-1.5 font-mono text-[11.5px]" title={t.ca}>{t.ca}</code>
+          <Copy text={t.ca} label="Copy CA" className="btn-light h-9 shrink-0 px-3 text-[12px]" />
+        </div>
+      )}
+      <p className="mt-2 text-[12px] leading-relaxed text-mute">${SITE.ticker} is a community token, not an investment product, and gives no access, discount or priority on compute. Compute is always paid in USDG.</p>
+    </div>
+  );
+}
+
 export function Footer() {
   const cols: [string, [string, string][]][] = [
     ["Product", [["Start", "/#start"], ["Start in your browser", "/play/"], ["Pricing", "/#pricing"], ["Scan receipts", "/scan/"], ["Fund account", "/fund/"], ["Status", "/status/"]]],
@@ -125,10 +149,7 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-2 text-[15px] font-semibold"><Logo size={26} /> Tickbox</div>
             <p className="mt-3 max-w-[280px] text-[14px] leading-relaxed text-mute">Compute measured by the second. Paid in USDG, proven by signed receipts.</p>
-            <div className="mt-5 max-w-[300px] rounded-[14px] border border-line bg-card p-3.5">
-              <a href={SITE.pons || "https://ponsfamily.com/launchpad"} className="text-[13px] font-medium underline-offset-4 hover:underline">${SITE.ticker} on Pons</a>
-              <p className="mt-1 text-[12px] leading-relaxed text-mute">${SITE.ticker} is a community token, not an investment product, and gives no access, discount or priority on compute. Compute is always paid in USDG.</p>
-            </div>
+            <TokenCard />
           </div>
           {cols.map(([h, items]) => (
             <nav key={h} aria-label={h}>
