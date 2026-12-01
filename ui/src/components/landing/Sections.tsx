@@ -53,7 +53,7 @@ export function Principles() {
   const items = [
     ["Nothing leaves the box.", "Each session gets a fresh sandbox: no network, a read-only system, no root. Its folder is wiped the moment it stops."],
     ["Pay for the seconds you use.", "Your budget is held when the session opens. On stop the node keeps what the seconds cost and returns the rest at once."],
-    ["Every session ends in proof.", "The node signs a receipt with its own key, and every hour it seals new receipts into a Merkle root anchored on Robinhood Chain. Change one digit and tickbox verify fails."],
+    ["Every session ends in proof.", "The node signs a receipt with its own key, and every hour it seals new receipts into a Merkle root for Robinhood Chain. Change one digit and tickbox verify fails."],
   ];
   const lines: [string, string?][] = [
     ["$ npx tickbox run --cloud --worker python --budget 0.02 \\", "text-white/45"], ["    -- python3 -c \"print(6*7)\"", "text-white/45"],
@@ -88,7 +88,7 @@ export function Principles() {
           </div>
           <div className="mt-3 flex items-center justify-between rounded-full border border-line bg-card px-4 py-2 text-[12px] shadow-soft">
             <span className="text-mute">Receipt</span>
-            <span className="font-mono text-ok">✓ signature valid · anchored on chain</span>
+            <span className="font-mono text-ok">✓ signature valid · verifiable by anyone</span>
           </div>
         </div>
       </div>

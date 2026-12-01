@@ -115,7 +115,7 @@ const ROWS: [string, string, string, string][] = [
   ["Sign-up", "None, your key is the account", "Email, card, dashboard", "Provider account + card"],
   ["Unused time", "Refunded the moment you stop", "Rounded up", "Paid either way"],
   ["Network", "Off by default", "Usually open", "Open"],
-  ["Proof of usage", "Signed receipt, anchored on chain", "Invoice", "None"],
+  ["Proof of usage", "Signed receipt, verifiable by anyone", "Invoice", "None"],
   ["Per-agent limits", "Budget, expiry, workers per key", "Org-wide API keys", "Shared SSH keys"],
   ["Pay with", "USDG on Robinhood Chain", "Card", "Card"],
   ["Code", "MIT, run your own node", "Closed", "Yours to maintain"],
